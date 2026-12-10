@@ -6,7 +6,7 @@
       "Type": "Task",
       "Resource": "arn:aws:states:::lambda:invoke",
       "Parameters": {
-        "FunctionName": "<LAMBDA_FUNCTION_ARN>",
+        "FunctionName": "arn:aws:lambda:us-east-1:937697200185:web-function/fintech-guardduty-incident-responder/endpoint/lambda-function",
         "Payload.$": "$"
       },
       "Retry": [
