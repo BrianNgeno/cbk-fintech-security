@@ -12,7 +12,7 @@ permissions:
 
 env:
   AWS_REGION: us-east-1
-  DEPLOY_BUCKET: fintech-cicd-artifacts-REPLACE_WITH_UNIQUE_ID
+  DEPLOY_BUCKET: fintech-cicd-artifacts-groupa
 
 jobs:
   deploy:
@@ -24,7 +24,7 @@ jobs:
       - name: Configure temporary AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::REPLACE_WITH_ACCOUNT_ID:role/GitHubActionsDeployRole
+          role-to-assume: arn:aws:iam::937697200185:role/GitHubActionsDeployRole
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Verify temporary STS caller identity
