@@ -13,7 +13,7 @@
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
         },
         "StringLike": {
-          "token.actions.githubusercontent.com:sub": "repo:<YOUR_GITHUB_ORG_OR_USER>/<YOUR_REPO_NAME>:ref:refs/heads/<BRANCH_NAME>"
+          "token.actions.githubusercontent.com:sub": "repo:BrianNgeno/cbk-fintech-security:ref:refs/heads/main"
         }
       }
     }
