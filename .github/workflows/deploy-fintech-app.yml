@@ -1,0 +1,35 @@
+name: Deploy FinTech Sample App via OIDC
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  DEPLOY_BUCKET: fintech-cicd-artifacts-REPLACE_WITH_UNIQUE_ID
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure temporary AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::REPLACE_WITH_ACCOUNT_ID:role/GitHubActionsDeployRole
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Verify temporary STS caller identity
+        run: aws sts get-caller-identity
+
+      - name: Upload deployment bundle to S3
+        run: |
+          tar -czf app-bundle.tar.gz app/
+          aws s3 cp app-bundle.tar.gz "s3://${DEPLOY_BUCKET}/releases/${GITHUB_SHA}.tar.gz"

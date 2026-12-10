@@ -1,0 +1,32 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Config rule and automatic remediation for S3 bucket server-side encryption
+  (s3-bucket-server-side-encryption-enabled).
+
+Resources:
+  S3EncryptionComplianceRule:
+    Type: AWS::Config::ConfigRule
+    Properties:
+      ConfigRuleName: s3-bucket-server-side-encryption-enabled
+      Source:
+        Owner: AWS
+        SourceIdentifier: S3_BUCKET_SERVER_SIDE_ENCRYPTION_ENABLED
+      Scope:
+        ComplianceResourceTypes:
+          - AWS::S3::Bucket
+
+  S3EncryptionAutoRemediation:
+    Type: AWS::Config::RemediationConfiguration
+    DependsOn: S3EncryptionComplianceRule
+    Properties:
+      ConfigRuleName: !Ref S3EncryptionComplianceRule
+      TargetId: AWS-EnableS3Encryption
+      TargetType: SSM_DOCUMENT
+      TargetVersion: "1"
+      Automatic: true
+      MaximumAutomaticAttempts: 3
+      RetryAttemptSeconds: 60
+      Parameters:
+        BucketName:
+          ResourceValue:
+            Value: RESOURCE_ID
