@@ -27,6 +27,7 @@ jobs:
           role-to-assume: arn:aws:iam::937697200185:role/GitHubActionsDeployRole
           aws-region: ${{ env.AWS_REGION }}
 
+
       - name: Verify temporary STS caller identity
         run: aws sts get-caller-identity
 
