@@ -9,6 +9,7 @@ permissions:
   id-token: write
   contents: read
 
+
 env:
   AWS_REGION: us-east-1
   DEPLOY_BUCKET: fintech-cicd-artifacts-REPLACE_WITH_UNIQUE_ID
